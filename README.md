@@ -578,6 +578,10 @@ the browser before the step changed: the slug left empty by a title typed too ea
 autosave and the button raced, a heading block that shows nothing until its size is chosen, a lock told as
 information rather than a success, the people of the demo in the collection "Other".
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
