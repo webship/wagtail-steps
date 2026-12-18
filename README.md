@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/wagtail-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/wagtail-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/wagtail-steps) · [GitHub](https://github.com/webship/wagtail-steps) · [Issues](https://github.com/webship/wagtail-steps/issues) · [Releases](https://github.com/webship/wagtail-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/wagtail-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for Wagtail sites, with [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD
 browser automation harness built on Playwright and Cucumber-js.
 
@@ -254,8 +258,12 @@ field, embeds, the API, and admin languages other than English (the steps read t
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/wagtail-steps
+npm install --save-dev webship-js @webship-js/wagtail-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-wagtail`](https://webship.co/docs/webship-workspace/1.0.x/plugins/wagtail) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-wagtail#install).
 
 ## The test site
 
@@ -310,6 +318,19 @@ with `TIDY_ONLY=1` it removes what a run that was stopped half way left (the tes
 - **Failures say what was found.** `The page explorer does not list "Sourdough". It lists: "About", "Contact Us", …`,
   `The editor does not offer "Publish". It offers: "Save draft", "Submit to Moderators approval".`, with a hint on where
   to look.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Wagtail (the build makes them with its own tools).
+
+| User | Role in Wagtail | What they can do |
+| --- | --- | --- |
+| `administrator` | superuser | Everything |
+| `editor` | group Editors | Adds and edits pages, submits for moderation |
+| `moderator` | group Moderators | Also publishes, locks, reviews |
+| `member` | (no group) | No admin access |
+
+Roles as Wagtail documents them: https://guide.wagtail.org/en-latest/how-to-guides/manage-users-and-roles/
 
 ## Accounts
 
